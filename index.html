@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Learnly App</title>
+        <title>Learny App</title>
         <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         <link rel="stylesheet" href="stylesheet.css">
@@ -10,7 +10,7 @@
     <body>
         <div id="app">
             <header class="header">
-                <img src="images/Learnly_logo/1.png">
+                <img src="images/Learny_logo/1.png">
                 <h2>Remarkable skills in small steps</h2>
             </header>
             <main>
@@ -35,6 +35,7 @@
                             Go To Cart
                         </button>
                     </div>
+
                     <!-- Sorting functionality-->
                     <div class="sortControls">
                         <label for="sortAttribute">Sort by:</label>
@@ -59,6 +60,16 @@
                         <button @click="resetSort">Reset Sort</button>
                     </div>
 
+                    <!-- Search functionality -->
+                    <div class="search">
+                        <input type="text" v-model="searchValue" id="search-input" placeholder="Enter course name, location, or teacher...">
+                        <button id="search-btn" @click="searchFor(searchValue)">Search</button>
+                    </div>
+
+                    <p v-if="displayedCourses.length === 0" class="no-results">
+                        No results found.
+                    </p>
+
                     <div class="courses" v-for="course in displayedCourses" :key="course.title">
                         <div>
                             <!-- Individual Course Card -->
@@ -71,8 +82,8 @@
                             <p><strong>Price:</strong>  £ {{ course.price.toFixed(2) }}</p>
                             <p>{{ course.spacesAvailable }} <em>space(s) left</em></p>
 
-                            <div>
-                                <!-- Ratings -->
+                            <!-- Ratings -->
+                            <div class="starRatings">
                                 <span v-for="n in course.rating" :key="'filled-' + course.title + '-' + n">
                                         <i class="fa-solid fa-star"></i>
                                 </span>
@@ -220,13 +231,14 @@
 
         <!-- Js scripts-->
         <script src="courses.js"></script>
+        <script src="app.js"></script>
 
-        <!-- Vue.js section -->
+        <!-- Vue.js section
         <script type="text/javascript">
             var app = new Vue ({
                 el: '#app',
                 data: {
-                    sitename: "Learnly.",
+                    sitename: "Learny.",
                     courses: courses,
                     cart:[],
                     showCourses: true,
@@ -253,6 +265,7 @@
                     displayedCourses: courses.slice(0),
                     sortAttribute: "rating",
                     sortDirection: "descending",   
+                    searchValue: '',
                 },
 
                 methods: {
@@ -405,6 +418,15 @@
                         
                         console.log(JSON.stringify(this.cart, null, 2));
                     },
+
+                    searchFor(value) {
+                        let searchValue = value.toLowerCase().trim();
+
+                        this.displayedCourses = this.courses.filter(course => {
+                            return course.title.toLowerCase().includes(searchValue) ||
+                                course.location.toLowerCase().includes(searchValue);
+                        });
+                    },
                 },
 
                 computed: {
@@ -427,9 +449,8 @@
                     checkoutEnabled() {
                         return this.isValidName() && this.isValidPhone();
                     },
-
                 }
             });
-        </script>
+        </script> -->
     </body>
 </html>

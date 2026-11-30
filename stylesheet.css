@@ -1,56 +1,370 @@
-/* Default Styling across the website*/
-body {
-  font-family: 'Roboto', sans-serif;
-  color: #172d38;
-  background-color: #ffffff;
-  width: 99%;
+
+/* 1. DEFAULT STYLING */
+
+* {
+    box-sizing: border-box;
 }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: #172d38;
+    background-color: #f5f7f7;
+    width: 98%;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+button {
+    background-color: #087f70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #06695e;
+}
+
+button:disabled {
+    background-color: #aabbb7;
+    cursor: not-allowed;
+}
+
+
+/* 2. HEADER */
 
 .header {
     background-color: #243b48;
-    border-radius: 15px;
-    padding: 20px;
+    border-radius: 10px;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+}
+
+.header img {
+    max-width: 130px;
 }
 
 .header h2 {
     color: #81d3bb;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: 'Trebuchet MS', sans-serif;
     font-style: oblique;
 }
+
+
+/* 3. PAGE TITLE AND CART BUTTON */
 
 .pageTitleContainer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 20px;
 }
 
 .pageTitleContainer h2 {
-    color: #5fac95;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: 30px;
+    color: #243b48;
+    font-size: 28px;
+    margin: 0;
 }
 
 .pageTitleContainer button {
-    color: #ffffff;
     background-color: #243b48;
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 5px;
-    border-radius: 5px;
-    font-size: 20px;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 25px;
+    min-width: 170px;
 }
 
-/* .cartIcon{
-    padding: 5px;
-} */
+.cartIcon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-/* .coursesPage {
-    /* display: flex;
-    flex-direction: column;
-} */
+.cart-count {
+    background-color: #81d3bb;
+    color: #243b48;
+    border-radius: 50%;
+    padding: 4px 8px;
+}
+
+
+/* 4. COURSES PAGE LAYOUT */
+
+.coursesPage {
+    display: grid;
+    grid-template-columns: 220px repeat(4, 1fr);
+    gap: 18px;
+}
+
+.pageTitleContainer {
+    grid-column: 1 / 6;
+}
+
+
+/* 5. SORTING */
+
+.sortControls {
+    grid-column: 1;
+    grid-row: 2 / 20;
+    background-color: white;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.sortControls label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.sortControls select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd8d4;
+    border-radius: 6px;
+}
+
+.sortControls button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.sortControls button:last-child {
+    background-color: white;
+    color: #243b48;
+    border: 1px solid #cbd8d4;
+}
+
+
+/* 6. SEARCH */
+
+.search {
+    grid-column: 2 / 6;
+    display: flex;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd8d4;
+    border-radius: 6px;
+}
+
+.search button {
+    min-width: 100px;
+}
+
+.no-results {
+    grid-column: 2 / 6;
+    background-color: white;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    color: #667985;
+}
+
+
+/* 7. COURSE CARDS */
 
 .courses {
     display: flex;
-    direction: column;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+/* Course image */
+
+.courses figure {
+    width: 100%;
+    height: 145px;
+    margin: 0;
+}
+
+.courses figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Course information */
+
+.courses > div {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.courses h4 {
+    font-size: 19px;
+    margin: 15px 15px 8px;
+}
+
+.courses p {
+    font-size: 14px;
+    color: #667985;
+    margin: 6px 15px;
+}
+
+/* Star ratings */
+
+.starRatings {
+    color: #ad761d;
+    margin: 8px 15px;
+}
+
+/* Add to cart */
+
+.courses button {
+    margin: auto 15px 15px;
+}
+
+.lowStock {
+    color: #c15b35 !important;
+    font-weight: bold;
+}
+
+
+/* 8. CHECKOUT */
+
+.cartPage {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+
+/* 9. ORDER SUMMARY */
+
+.orderSummary {
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 25px 0;
+}
+
+.orderSummary > div {
+    overflow-x: auto;
+}
+
+.orderSummary table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.orderSummary th,
+.orderSummary td {
+    padding: 12px;
+    border-bottom: 1px solid #e5eae8;
+}
+
+.orderSummary th {
+    background-color: #edf4f2;
+}
+
+.orderSummary img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+}
+
+
+/* 10. CUSTOMER DETAILS */
+
+.customerInfo {
+    background-color: #f7f9f8;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.customerInfo strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.customerInfo input:not([type="radio"]),
+.customerInfo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd8d4;
+    border-radius: 6px;
+}
+
+.customerInfo input[type="radio"] {
+    accent-color: #087f70;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 13px;
+}
+
+
+/* 11. ORDER INFORMATION */
+
+.orderInfo {
+    background-color: #edf4f2;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .coursesPage {
+        grid-template-columns: 180px repeat(2, 1fr);
+    }
+
+    .pageTitleContainer {
+        grid-column: 1 / 4;
+    }
+
+    .search, .no-results {
+        grid-column: 2 / 4;
+    }
+}
+
+@media (max-width: 600px) {
+    .coursesPage {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sortControls, .search, .courses, .no-results {
+        width: 100%;
+    }
+
+    .search {
+        flex-wrap: wrap;
+    }
+
+    .pageTitleContainer {
+        flex-wrap: wrap;
+    }
+
+    .cartPage {
+        padding: 15px;
+    }
 }
