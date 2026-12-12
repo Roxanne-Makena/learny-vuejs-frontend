@@ -173,7 +173,7 @@ var app = new Vue ({
                 courseInCart.quantity--;
                 courseInCart.total= courseInCart.price * courseInCart.quantity;
 
-                if(courseInCart === 0) {
+                if(courseInCart.quantity === 0) {
                     let cartIndex = this.cart.indexOf(courseInCart);
                     this.cart.splice(cartIndex, 1);  
                 }
