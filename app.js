@@ -2,7 +2,8 @@ var app = new Vue ({
     el: '#app',
     data: {
         sitename: "Learny.",
-        courses: courses,
+        serverURL: "https://learny-expressjs-backend1.onrender.com",
+        courses: [],
         cart:[],
         showCourses: true,
         customerDetails: {
@@ -25,13 +26,34 @@ var app = new Vue ({
             'Nigeria',
             'South Africa'
         ],
-        displayedCourses: courses.slice(0),
+        displayedCourses: [],
         sortAttribute: "rating",
         sortDirection: "descending",   
         searchValue: '',
     },
 
+    created() {
+        this.fetchCourses();
+    },
+
+
     methods: {
+        fetchCourses() {
+            console.log("Fetching courses from server to display...");
+            var vueApp = this;
+            
+            fetch(vueApp.serverURL + "/lessons").then(
+                function handleGetLessons(response) {
+                    response.json().then(
+                        function handleLessonsData(lessons) {
+                            vueApp.courses = lessons;
+                            vueApp.displayedCourses = lessons.slice(0);
+                            vueApp.sortCourses(vueApp.sortAttribute, vueApp.sortDirection);
+                            console.log(lessons);
+                        });
+                }
+            )
+        },
         showCartPage() {
             this.showCourses = this.showCourses ? false : true;
             // this.showCourses = false;
