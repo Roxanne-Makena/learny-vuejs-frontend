@@ -30,10 +30,12 @@ var app = new Vue ({
         sortAttribute: "rating",
         sortDirection: "descending",   
         searchValue: '',
+        orders: [],
     },
 
     created() {
         this.fetchCourses();
+
     },
 
 
@@ -54,6 +56,47 @@ var app = new Vue ({
                 }
             )
         },
+
+        fetchOrderOnCheckout () {
+            console.log("Saving new order to orders collection in db...");
+            var vueApp = this;
+            var newOrder = {
+                customerName: vueApp.customerDetails.firstName + " " + vueApp.customerDetails.lastName,
+                email: vueApp.customerDetails.email,
+                phone: vueApp.customerDetails.phone,
+                customerAddress: vueApp.customerDetails.address + ", " + vueApp.customerDetails.postcode + ", " + vueApp.customerDetails.country,
+                paymentMethod: vueApp.customerDetails.paymentMethod,
+                totalSpacesBooked: vueApp.cartItemCount,
+                orderTotal: vueApp.cartTotal,
+                orderDate: new Date().toISOString(),
+                lessons: vueApp.cart.map(function (cartItem) {
+                    return {
+                        lessonID: cartItem._id,
+                        title: cartItem.title,
+                        quantity: cartItem.quantity,
+                        total: cartItem.total
+                    };
+                })
+            };
+
+            fetch(vueApp.serverURL + "/collection/orders", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(newOrder)
+            }).then(
+                function handlePostOrder(response) {
+                    response.json().then(
+                        function handleOrderSaved(savedOrder) {
+                            alert("Checkout complete!");
+                            vueApp.cart = [];
+                            vueApp.showCourses = true;
+                            console.log(savedOrder);
+                        });
+                }
+            );
+        },
+
+
         showCartPage() {
             this.showCourses = this.showCourses ? false : true;
             // this.showCourses = false;
@@ -119,12 +162,6 @@ var app = new Vue ({
 
         isValidName() {
             return this.isValidFirstName() && this.isValidLastName();
-        },
-
-        checkout () {
-            alert("Checkout complete!");
-            this.cart = [];
-            this.showCourses = true;
         },
 
         sortCourses(attr, dir) {

@@ -212,7 +212,7 @@
                         </p> 
                     </div>
 
-                    <button @click="checkout" v-if="checkoutEnabled">Confirm Checkout</button>
+                    <button @click="fetchOrderOnCheckout" v-if="checkoutEnabled">Confirm Checkout</button>
                     <button disabled="hidden" v-else>Confirm Checkout</button>
 
                     <!-- Order Information -->
