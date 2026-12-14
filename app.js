@@ -1,7 +1,7 @@
 var app = new Vue ({
     el: '#app',
     data: {
-        sitename: "Learny.",
+        sitename: "Learny",
         serverURL: "https://learny-expressjs-backend1.onrender.com",
         courses: [],
         cart:[],
@@ -35,9 +35,7 @@ var app = new Vue ({
 
     created() {
         this.fetchCourses();
-
     },
-
 
     methods: {
         fetchCourses() {
@@ -55,6 +53,8 @@ var app = new Vue ({
                         });
                 }
             )
+
+            this.showCourses = true;
         },
 
         fetchOrderOnCheckout () {
@@ -62,7 +62,6 @@ var app = new Vue ({
             var vueApp = this;
             var newOrder = {
                 customerName: vueApp.customerDetails.firstName + " " + vueApp.customerDetails.lastName,
-                email: vueApp.customerDetails.email,
                 phone: vueApp.customerDetails.phone,
                 customerAddress: vueApp.customerDetails.address + ", " + vueApp.customerDetails.postcode + ", " + vueApp.customerDetails.country,
                 paymentMethod: vueApp.customerDetails.paymentMethod,
@@ -87,22 +86,57 @@ var app = new Vue ({
                 function handlePostOrder(response) {
                     response.json().then(
                         function handleOrderSaved(savedOrder) {
-                            alert("Checkout complete!");
-                            vueApp.cart = [];
-                            vueApp.showCourses = true;
+                            vueApp.fetchSpacesAvailableAfterCheckout();
                             console.log(savedOrder);
                         });
                 }
             );
         },
 
+        fetchSpacesAvailableAfterCheckout() {
+            console.log("Fetching remaining available spaces to modify course data in db...");
+            var vueApp = this;
+            var spacesAvailableChanges = [];
+
+            vueApp.cart.forEach(function handleCourseData(lesson) {
+                var courseInCart = vueApp.isCourseInCart(lesson);
+
+                if (courseInCart) {
+                    var remainingSpaces = {
+                        spacesAvailable: lesson.spacesAvailable - lesson.quantity
+                    };
+
+                    var updatedSpaces = fetch(vueApp.serverURL + "/lessons/" + lesson._id, {
+                            method: "PUT",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(remainingSpaces)
+                    }).then(
+                        function handlePutLesson(response) {
+                            return response.json().then(
+                                function handleLessonUpdated(msg) {
+                                    console.log(msg);
+                                });
+                        }
+                    );
+
+                    spacesAvailableChanges.push(updatedSpaces);
+                }
+            });
+
+            Promise.all(spacesAvailableChanges).then(
+                function handleAllSpacesUpdated() {
+                    alert("Checkout complete!");
+                    vueApp.cart = [];
+                    vueApp.showCoursePage();
+                });
+        },
 
         showCartPage() {
             this.showCourses = this.showCourses ? false : true;
-            // this.showCourses = false;
         },
 
         showCoursePage () {
+            this.fetchCourses();
             this.showCourses = true;
         },
 
@@ -112,7 +146,7 @@ var app = new Vue ({
 
         isCourseInCart(course) {
             return this.cart.find(function(item) {
-                    return item.id === course.id;
+                    return item._id === course._id;
                 });
         },
 
@@ -126,7 +160,8 @@ var app = new Vue ({
                     courseInCart.total = courseInCart.price * courseInCart.quantity;
                 } else {
                     this.cart.push({
-                        id: course.id,
+                        _id: course._id,
+                        lessonID: course.id,
                         image: course.image,
                         title: course.title,
                         description: course.description,
@@ -151,7 +186,7 @@ var app = new Vue ({
         },
 
         isValidFirstName() {
-            const nameOrder = /^[A-Za-z-']+$/;
+            const nameOrder = /^[A-Za-z-' ]+$/;
             return nameOrder.test(this.customerDetails.firstName);
         },
 
