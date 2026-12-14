@@ -284,8 +284,11 @@ var app = new Vue ({
             this.displayedCourses = this.courses.filter(course => {
                 return course.title.toLowerCase().includes(searchValue) ||
                     course.location.toLowerCase().includes(searchValue) ||
-                    this.teachers.firstName.toLowerCase().includes(searchValue) ||
-                    this.teachers.lastName.toLowerCase().includes(searchValue);
+                    this.teachers.some(teacher => {
+                        return teacher.lessonIDs.includes(course._id) && 
+                            teacher.firstName.toLowerCase().includes(searchValue) ||
+                            teacher.lastName.toLowerCase().includes(searchValue);
+                        });
                 });
         },
 
