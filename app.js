@@ -2,7 +2,7 @@ var app = new Vue ({
     el: '#app',
     data: {
         sitename: "Learny",
-        serverURL: "https://learny-expressjs-backend1.onrender.com",
+        serverURL: "https://learny-express.onrender.com",
         courses: [],
         cart:[],
         showCourses: true,
