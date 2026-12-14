@@ -31,10 +31,12 @@ var app = new Vue ({
         sortDirection: "descending",   
         searchValue: '',
         orders: [],
+        teachers: [],
     },
 
     created() {
         this.fetchCourses();
+        this.fetchTeachers();
     },
 
     methods: {
@@ -283,6 +285,32 @@ var app = new Vue ({
                 return course.title.toLowerCase().includes(searchValue) ||
                     course.location.toLowerCase().includes(searchValue);
             });
+        },
+
+        fetchTeachers() {
+            console.log("Fetching teachers from server...");
+            var vueApp = this;
+
+            fetch(vueApp.serverURL + "/collection/teachers").then(
+                function handleGetTeachers(response) {
+                    response.json().then(
+                        function handleTeachersData(teachersFromServer) {
+                            vueApp.teachers = teachersFromServer;
+                            console.log(teachersFromServer);
+                        });
+                }
+            );
+        },
+
+        teacherNamesOfCourse(course) {
+            return this.teachers
+                .filter(function teachesCourse(teacher) {
+                    return teacher.lessonIDs.includes(course._id);
+                })
+                .map(function getFullName(teacher) {
+                    return teacher.firstName + " " + teacher.lastName;
+                })
+                .join(", ");
         },
     },
 
