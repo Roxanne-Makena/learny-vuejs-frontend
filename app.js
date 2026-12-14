@@ -284,10 +284,9 @@ var app = new Vue ({
             this.displayedCourses = this.courses.filter(course => {
                 return course.title.toLowerCase().includes(searchValue) ||
                     course.location.toLowerCase().includes(searchValue) ||
-                    this.teachers.some(teacher => {
-                        return (teacher.firstName + " " + teacher.lastName).toLowerCase().includes(searchValue);
-                    });
-            });
+                    this.teachers.firstName.toLowerCase().includes(searchValue) ||
+                    this.teachers.lastName.toLowerCase().includes(searchValue);
+                });
         },
 
         fetchTeachers() {
