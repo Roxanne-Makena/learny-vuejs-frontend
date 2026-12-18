@@ -3,4 +3,4 @@
 # Learny Frontend Github Repository link: https://github.com/Roxanne-Makena/learny-vuejs-frontend
 # To run the app directly from Github pages: https://roxanne-makena.github.io/learny-vuejs-frontend/ 
 # Learny Backend Github Repository link: https://github.com/Roxanne-Makena/learny-expressjs-backend
-# Render.com route that returns all the lessons: https://m01033524-learny.onrender.com/lessons 
+# Render.com route that returns all the lessons: https://m01033524-learny-53v1.onrender.com/lessons 
